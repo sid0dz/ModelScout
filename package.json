@@ -1,0 +1,57 @@
+{
+  "name": "modelscout",
+  "productName": "ModelScout",
+  "version": "1.0.0",
+  "description": "Paste a URL and a key. See which models actually work.",
+  "main": "src/main/main.js",
+  "author": "Sidodz (https://sidodz.de)",
+  "homepage": "https://github.com/sid0dz/ModelScout#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sid0dz/ModelScout.git"
+  },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "lint": "node --check src/main/main.js && node --check src/main/vault.js && node --check src/main/detector.js && node --check src/main/scanner.js && node --check src/main/errors.js && node --check src/main/ccswitch.js && node --check src/main/profiles.js && node --check src/preload/preload.js && node --check src/renderer/app.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.modelscout.app",
+    "productName": "ModelScout",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.png",
+      "category": "public.app-category.developer-tools"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png",
+      "category": "Development"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

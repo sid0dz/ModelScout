@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ModelScout</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Custom window title bar (frameless window) -->
+  <header id="titlebar" class="titlebar">
+    <div class="titlebar-left">
+      <span class="brand-mark titlebar-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="m15.5 15.5 4.5 4.5"></path>
+          <path d="M10.5 7.8v5.4M7.8 10.5h5.4"></path>
+        </svg>
+      </span>
+      <span class="titlebar-title">ModelScout</span>
+    </div>
+    <div class="titlebar-controls">
+      <button type="button" id="win-min" class="win-btn" aria-label="Minimize window" title="Minimize">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
+      </button>
+      <button type="button" id="win-max" class="win-btn" aria-label="Maximize window" title="Maximize">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>
+      </button>
+      <button type="button" id="win-close" class="win-btn close" aria-label="Close window" title="Close">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Auth (first run, unlock, reset) -->
+  <div id="auth-view" class="auth hidden">
+    <div class="auth-brand">
+      <div class="auth-brand-top">
+        <div class="brand-mark lg" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10.5" cy="10.5" r="6.5"></circle>
+            <path d="m15.5 15.5 4.5 4.5"></path>
+            <path d="M10.5 7.8v5.4M7.8 10.5h5.4"></path>
+          </svg>
+        </div>
+        <span class="wordmark">ModelScout</span>
+      </div>
+      <div class="auth-brand-mid">
+        <p class="auth-kicker">Local model checker</p>
+        <h1>Paste a URL and a key. See which models actually work.</h1>
+        <ul class="auth-points">
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            <span>Detects OpenAI-compatible and Anthropic-compatible endpoints</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8.2 12.3 2.7 2.7 4.9-5.4"></path></svg>
+            <span>Tests every model with one tiny message and shows why failures fail</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+            <span>Keeps every scan in one encrypted file on this computer</span>
+          </li>
+        </ul>
+      </div>
+      <p class="auth-foot">Local only. No telemetry. MIT license.</p>
+    </div>
+    <div class="auth-panel">
+      <div id="auth-create" class="auth-form hidden">
+        <p class="eyebrow">First run</p>
+        <h2>Create your password</h2>
+        <p class="auth-sub">One password protects every endpoint, key and scan on this computer.</p>
+        <form id="create-form" novalidate>
+          <div class="callout warn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.6 2.7 17.8A2 2 0 0 0 4.4 20.8h15.2a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0Z"></path><path d="M12 9v4.5"></path><path d="M12 17h.01"></path></svg>
+            <p>This password encrypts everything saved in this app. It cannot be recovered. If you forget it, the only option is to reset the app, which deletes all saved data.</p>
+          </div>
+          <div class="field">
+            <label for="create-password">Password</label>
+            <input id="create-password" type="password" autocomplete="new-password" maxlength="256" placeholder="At least 8 characters" />
+          </div>
+          <div class="field">
+            <label for="create-confirm">Confirm password</label>
+            <input id="create-confirm" type="password" autocomplete="new-password" maxlength="256" placeholder="Type it again" />
+          </div>
+          <div class="strength" id="strength">
+            <div class="strength-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <span id="strength-label" class="strength-label">Use at least 8 characters</span>
+          </div>
+          <p id="create-error" class="field-error hidden" role="alert"></p>
+          <button type="submit" id="create-btn" class="btn primary lg full">Create vault</button>
+        </form>
+      </div>
+
+      <div id="auth-unlock" class="auth-form hidden">
+        <p class="eyebrow">Welcome back</p>
+        <h2>Unlock your vault</h2>
+        <p class="auth-sub">Enter your password to open your saved endpoints and scans.</p>
+        <div id="unlock-corrupt" class="callout danger hidden">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.6 2.7 17.8A2 2 0 0 0 4.4 20.8h15.2a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0Z"></path><path d="M12 9v4.5"></path><path d="M12 17h.01"></path></svg>
+          <p>The vault file cannot be read. It may be corrupted or changed. Use "Reset app" to delete it and start again.</p>
+        </div>
+        <form id="unlock-form" novalidate>
+          <div class="field">
+            <label for="unlock-password">Password</label>
+            <input id="unlock-password" type="password" autocomplete="current-password" maxlength="256" placeholder="Your password" />
+          </div>
+          <p id="unlock-error" class="field-error hidden" role="alert"></p>
+          <button type="submit" id="unlock-btn" class="btn primary lg full">Unlock</button>
+        </form>
+        <div class="auth-reset-row">
+          <button type="button" id="forgot-btn" class="btn ghost sm">Forgot password? Reset app</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main shell -->
+  <div id="shell" class="shell hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10.5" cy="10.5" r="6.5"></circle>
+            <path d="m15.5 15.5 4.5 4.5"></path>
+            <path d="M10.5 7.8v5.4M7.8 10.5h5.4"></path>
+          </svg>
+        </div>
+        <span class="brand-name">ModelScout</span>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <button type="button" class="nav-item" data-nav="scan">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 4.5 4.5"></path><path d="M10.5 7.8v5.4M7.8 10.5h5.4"></path></svg>
+          <span class="nav-label">Scan</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="history">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"></path><path d="M3.5 4.5V9h4.5"></path><path d="M12 7.5V12l3 1.8"></path></svg>
+          <span class="nav-label">History</span>
+          <span id="history-count" class="nav-badge hidden"></span>
+        </button>
+        <button type="button" class="nav-item" data-nav="settings">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h8M16 7h4M4 17h3M11 17h9"></path><circle cx="14" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="vault-pill" title="The vault is unlocked">
+          <span class="status-dot live" aria-hidden="true"></span>
+          <span class="nav-label">Vault unlocked</span>
+        </div>
+        <button type="button" id="lock-btn" class="nav-item" title="Lock vault">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+          <span class="nav-label">Lock</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-text">
+          <h1 id="topbar-title">Scan</h1>
+          <p id="topbar-subtitle">Test which models an endpoint really serves.</p>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Scan view -->
+        <section id="view-scan" class="view">
+          <div class="scan-top">
+              <form id="scan-form" class="panel form-panel" novalidate>
+                <div class="segmented mode-switch" role="radiogroup" aria-label="Scan mode">
+                  <label><input type="radio" name="scan-mode" value="single" checked /><span>Single endpoint</span></label>
+                  <label><input type="radio" name="scan-mode" value="bulk" /><span>Bulk test</span></label>
+                </div>
+                <div class="form-grid" id="form-grid">
+                <div class="field">
+                  <label for="base-url">Base URL</label>
+                  <input id="base-url" type="text" inputmode="url" placeholder="https://api.example.com/v1" autocomplete="off" spellcheck="false" />
+                  <p id="base-url-error" class="field-error hidden" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="api-key">API key</label>
+                  <div class="input-wrap">
+                    <input id="api-key" type="password" placeholder="Paste your key" autocomplete="off" spellcheck="false" />
+                    <button type="button" id="toggle-key" class="input-icon" aria-label="Reveal API key" title="Reveal API key">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="2.6"></circle></svg>
+                    </button>
+                    <button type="button" id="paste-key" class="input-chip">Paste</button>
+                  </div>
+                  <p id="api-key-error" class="field-error hidden" role="alert"></p>
+                </div>
+                </div>
+
+                <div class="field hidden" id="bulk-field">
+                  <label for="bulk-input">Endpoint lines <span class="label-note">one per line</span></label>
+                  <textarea id="bulk-input" rows="4" placeholder="https://api.example.com/v1 | sk-...&#10;https://other-gateway.example.com | sk-..." spellcheck="false"></textarea>
+                  <p id="bulk-hint" class="hint">One endpoint per line: the base URL, then the API key. Separate them with a space, comma, tab or |. Lines that start with # are ignored.</p>
+                  <p id="bulk-error" class="field-error hidden" role="alert"></p>
+                </div>
+
+                <details class="advanced" id="advanced">
+                  <summary>
+                    <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+                    Advanced options
+                  </summary>
+                  <div class="advanced-grid">
+                    <div class="field">
+                      <label for="opt-timeout">Request timeout (seconds)</label>
+                      <input id="opt-timeout" type="number" min="3" max="300" step="1" />
+                    </div>
+                    <div class="field">
+                      <label for="opt-delay">Delay between models (ms)</label>
+                      <input id="opt-delay" type="number" min="0" max="60000" step="50" />
+                    </div>
+                    <div class="field">
+                      <label for="opt-wait429">Wait after HTTP 429 (seconds)</label>
+                      <input id="opt-wait429" type="number" min="0" max="600" step="1" />
+                    </div>
+                    <div class="field">
+                      <label for="opt-retries">Max retries after 429</label>
+                      <input id="opt-retries" type="number" min="0" max="10" step="1" />
+                    </div>
+                    <div class="field span-2">
+                      <label for="opt-prompt">Test prompt</label>
+                      <input id="opt-prompt" type="text" maxlength="500" autocomplete="off" />
+                    </div>
+                    <div class="field span-2">
+                      <label for="opt-format">Model list style</label>
+                      <select id="opt-format">
+                        <option value="auto">Auto-detect</option>
+                        <option value="openai">OpenAI</option>
+                        <option value="anthropic">Anthropic</option>
+                      </select>
+                      <p class="hint">Which model list endpoint to read. Each model is then tested on Chat, Messages and Responses, in that order.</p>
+                    </div>
+                    <div class="field span-2">
+                      <label for="opt-headers">Custom headers <span class="label-note">optional</span></label>
+                      <textarea id="opt-headers" rows="2" placeholder="X-Header: value" spellcheck="false"></textarea>
+                      <p class="hint">One header per line as Name: value. Sent with every test request in this scan. Header values are never logged or saved to history.</p>
+                    </div>
+                    <div class="field span-2 checkbox-field">
+                      <label class="check">
+                        <input id="opt-all-profiles" type="checkbox" />
+                        <span>Test all profiles for every model</span>
+                      </label>
+                      <p class="hint">Off by default. When on, every client profile is tested for every model. This multiplies the number of requests.</p>
+                    </div>
+                    <div class="field span-2 checkbox-field">
+                      <label class="check">
+                        <input id="opt-insecure" type="checkbox" />
+                        <span>Allow insecure TLS certificate for this scan</span>
+                      </label>
+                      <p class="hint">Risky. Turns off certificate checks for this scan. Use it only for a private endpoint you trust.</p>
+                    </div>
+                    <div class="field span-2">
+                      <label for="opt-manual">Manual model names <span class="label-note">optional</span></label>
+                      <textarea id="opt-manual" rows="3" placeholder="One model name per line" spellcheck="false"></textarea>
+                      <p class="hint">Use this when the endpoint blocks model listing. These names are tested directly.</p>
+                    </div>
+                  </div>
+                </details>
+
+                <div class="scan-actions">
+                  <button type="submit" id="scan-btn" class="btn primary lg">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 4.5 4.5"></path><path d="M10.5 7.8v5.4M7.8 10.5h5.4"></path></svg>
+                    Scan endpoint
+                  </button>
+                  <button type="button" id="cancel-btn" class="btn secondary lg hidden">Cancel scan</button>
+                  <p class="hint scan-note" id="scan-note">Each model gets one tiny test message. This can use a small amount of API credit.</p>
+                </div>
+              </form>
+
+              <section class="recent-section" aria-labelledby="recent-title">
+                <div class="section-head">
+                  <h2 id="recent-title" class="eyebrow">Recent endpoints</h2>
+                  <span class="section-note">Click one to fill the form</span>
+                </div>
+                <div id="recent-list"></div>
+              </section>
+          </div>
+
+            <div class="scan-results">
+              <div id="detection-row" class="detection-row"></div>
+              <div id="scan-banner" class="banner hidden" role="alert"></div>
+              <div id="progress-block" class="progress-block hidden" aria-live="polite">
+                <div class="progress-top">
+                  <span class="progress-label"><span id="progress-dot" class="status-dot live hidden" aria-hidden="true"></span><span id="progress-label">Starting scan</span></span>
+                  <span id="progress-count" class="mono progress-count"></span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progress-track">
+                  <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <div id="progress-stats" class="progress-stats"></div>
+              </div>
+              <div id="results-area" class="results-area"></div>
+            </div>
+        </section>
+
+        <!-- History view -->
+        <section id="view-history" class="view hidden">
+          <div class="history-toolbar">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+              <input id="history-search" type="search" placeholder="Search by URL" autocomplete="off" spellcheck="false" />
+            </div>
+            <button type="button" id="clear-history-btn" class="btn ghost danger sm">Delete all history</button>
+          </div>
+          <div id="history-content"></div>
+        </section>
+
+        <!-- Settings view -->
+        <section id="view-settings" class="view hidden">
+          <div class="settings-wrap">
+            <section class="settings-section">
+              <h2 class="eyebrow">Appearance</h2>
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <span class="setting-title">Theme</span>
+                  <span class="setting-desc">Follow the system or pick a fixed theme.</span>
+                </div>
+                <div class="segmented" role="radiogroup" aria-label="Theme">
+                  <label><input type="radio" name="theme" value="system" /><span>System</span></label>
+                  <label><input type="radio" name="theme" value="light" /><span>Light</span></label>
+                  <label><input type="radio" name="theme" value="dark" /><span>Dark</span></label>
+                </div>
+              </div>
+            </section>
+
+            <section class="settings-section">
+              <h2 class="eyebrow">Security</h2>
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <span class="setting-title">Auto-lock</span>
+                  <span class="setting-desc">Lock the vault after this much idle time.</span>
+                </div>
+                <select id="set-autolock" class="select-sm" aria-label="Auto-lock timeout">
+                  <option value="5">5 minutes</option>
+                  <option value="10">10 minutes</option>
+                  <option value="30">30 minutes</option>
+                  <option value="60">60 minutes</option>
+                  <option value="0">Never</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <span class="setting-title">Lock when minimized</span>
+                  <span class="setting-desc">Clear the vault from memory when the window is minimized.</span>
+                </div>
+                <label class="switch">
+                  <input id="set-lock-min" type="checkbox" />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+              </div>
+            </section>
+
+            <section class="settings-section">
+              <h2 class="eyebrow">Scan defaults</h2>
+              <div class="defaults-grid">
+                <div class="field">
+                  <label for="set-timeout">Request timeout (seconds)</label>
+                  <input id="set-timeout" type="number" min="3" max="300" step="1" />
+                </div>
+                <div class="field">
+                  <label for="set-delay">Delay between models (ms)</label>
+                  <input id="set-delay" type="number" min="0" max="60000" step="50" />
+                </div>
+                <div class="field">
+                  <label for="set-wait429">Wait after HTTP 429 (seconds)</label>
+                  <input id="set-wait429" type="number" min="0" max="600" step="1" />
+                </div>
+                <div class="field">
+                  <label for="set-retries">Max retries after 429</label>
+                  <input id="set-retries" type="number" min="0" max="10" step="1" />
+                </div>
+                <div class="field span-2">
+                  <label for="set-prompt">Test prompt</label>
+                  <input id="set-prompt" type="text" maxlength="500" autocomplete="off" />
+                </div>
+              </div>
+              <p id="settings-error" class="field-error hidden" role="alert"></p>
+              <div class="settings-actions">
+                <button type="button" id="save-settings-btn" class="btn primary">Save changes</button>
+                <span id="settings-saved" class="saved-note hidden">Saved</span>
+              </div>
+            </section>
+
+            <section class="settings-section">
+              <h2 class="eyebrow">Client profiles</h2>
+              <p class="setting-desc block-desc">
+                Client profiles test whether a gateway allows an app by its headers and body. They run only when a plain request fails with a client-restricted error, unless "Test all profiles" is on in Advanced options. Edit the JSON, then press Save changes. Use <code>{prompt}</code> and <code>{uuid}</code> as placeholders in header values and body strings.
+              </p>
+              <div class="field">
+                <label for="set-profiles">Profiles (JSON)</label>
+                <textarea id="set-profiles" class="profiles-json" rows="16" spellcheck="false" autocomplete="off"></textarea>
+              </div>
+              <p id="profiles-error" class="field-error hidden" role="alert"></p>
+              <div class="settings-actions">
+                <button type="button" id="reset-profiles-btn" class="btn secondary">Reset profiles to defaults</button>
+                <span class="hint">Resets the saved profiles. Press Save changes to keep edits.</span>
+              </div>
+            </section>
+
+            <section class="settings-section">
+              <h2 class="eyebrow">Change password</h2>
+              <p class="setting-desc block-desc">The vault is re-encrypted with a new salt. The old password stops working.</p>
+              <form id="pw-form" class="pw-grid" novalidate>
+                <div class="field span-2">
+                  <label for="pw-current">Current password</label>
+                  <input id="pw-current" type="password" autocomplete="current-password" maxlength="256" />
+                </div>
+                <div class="field">
+                  <label for="pw-new">New password</label>
+                  <input id="pw-new" type="password" autocomplete="new-password" maxlength="256" />
+                </div>
+                <div class="field">
+                  <label for="pw-confirm">Confirm new password</label>
+                  <input id="pw-confirm" type="password" autocomplete="new-password" maxlength="256" />
+                </div>
+                <p id="pw-error" class="field-error span-2 hidden" role="alert"></p>
+                <p id="pw-success" class="success-note span-2 hidden" role="status"></p>
+                <div class="span-2">
+                  <button type="submit" id="pw-submit" class="btn secondary">Change password</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="settings-section">
+              <h2 class="eyebrow">About</h2>
+              <div class="about-grid">
+                <div><span class="about-label">Version</span><span id="about-version" class="mono">—</span></div>
+                <div><span class="about-label">License</span><span>MIT</span></div>
+                <div class="about-repo">
+                  <span class="about-label">Repository</span>
+                  <span id="about-repo-url" class="mono">https://github.com/Sidodz/ModelScout</span>
+                  <button type="button" id="about-repo-btn" class="btn ghost sm">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
+                    Open repository
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="settings-section danger-zone">
+              <h2 class="eyebrow">Reset app</h2>
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <span class="setting-title">Delete everything</span>
+                  <span class="setting-desc">Permanently deletes the vault: all saved endpoints, keys, history and the vault password. You create a new password after the reset.</span>
+                </div>
+                <button type="button" id="reset-app-btn" class="btn danger">Reset app</button>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

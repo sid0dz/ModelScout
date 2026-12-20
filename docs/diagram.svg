@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1112 236" width="1112" height="236" role="img" aria-label="ModelScout flow: paste endpoint, detect format, list models, test every model, classify results, save to vault">
+  <rect x="0.5" y="0.5" width="1111" height="235" rx="18" fill="#f6f7f8" stroke="#e3e6e9"/>
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <!-- step 1 -->
+    <rect x="26" y="45" width="160" height="146" rx="12" fill="#ffffff" stroke="#e3e6e9"/>
+    <circle cx="52" cy="72" r="11" fill="#0e8a5f"/>
+    <text x="52" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
+    <text x="42" y="110" font-size="14.5" font-weight="600" fill="#15181b">Paste endpoint</text>
+    <text x="42" y="134" font-size="10.5" fill="#5b6470">Base URL and API key,</text>
+    <text x="42" y="150" font-size="10.5" fill="#5b6470">or a bulk endpoint list</text>
+    <path d="M194 118h12m-4-4 4 4-4 4" fill="none" stroke="#b3bbc4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- step 2 -->
+    <rect x="214" y="45" width="160" height="146" rx="12" fill="#ffffff" stroke="#e3e6e9"/>
+    <circle cx="240" cy="72" r="11" fill="#0e8a5f"/>
+    <text x="240" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">2</text>
+    <text x="230" y="110" font-size="14.5" font-weight="600" fill="#15181b">Detect format</text>
+    <text x="230" y="134" font-size="10.5" fill="#5b6470">OpenAI and Anthropic</text>
+    <text x="230" y="150" font-size="10.5" fill="#5b6470">probed in parallel</text>
+    <path d="M382 118h12m-4-4 4 4-4 4" fill="none" stroke="#b3bbc4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- step 3 -->
+    <rect x="402" y="45" width="160" height="146" rx="12" fill="#ffffff" stroke="#e3e6e9"/>
+    <circle cx="428" cy="72" r="11" fill="#0e8a5f"/>
+    <text x="428" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">3</text>
+    <text x="418" y="110" font-size="14.5" font-weight="600" fill="#15181b">List models</text>
+    <text x="418" y="134" font-size="10.5" fill="#5b6470">Follow pagination,</text>
+    <text x="418" y="150" font-size="10.5" fill="#5b6470">dedupe and sort</text>
+    <path d="M570 118h12m-4-4 4 4-4 4" fill="none" stroke="#b3bbc4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- step 4 -->
+    <rect x="590" y="45" width="160" height="146" rx="12" fill="#ffffff" stroke="#e3e6e9"/>
+    <circle cx="616" cy="72" r="11" fill="#0e8a5f"/>
+    <text x="616" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">4</text>
+    <text x="606" y="110" font-size="14.5" font-weight="600" fill="#15181b">Test every model</text>
+    <text x="606" y="134" font-size="10.5" fill="#5b6470">Worker pool, timeout,</text>
+    <text x="606" y="150" font-size="10.5" fill="#5b6470">429 retry, cancel</text>
+    <path d="M758 118h12m-4-4 4 4-4 4" fill="none" stroke="#b3bbc4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- step 5 -->
+    <rect x="778" y="45" width="160" height="146" rx="12" fill="#ffffff" stroke="#e3e6e9"/>
+    <circle cx="804" cy="72" r="11" fill="#0e8a5f"/>
+    <text x="804" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">5</text>
+    <text x="794" y="110" font-size="14.5" font-weight="600" fill="#15181b">Classify results</text>
+    <text x="794" y="134" font-size="10.5" fill="#5b6470">Working, no access,</text>
+    <text x="794" y="150" font-size="10.5" fill="#5b6470">not a chat model, ...</text>
+    <path d="M946 118h12m-4-4 4 4-4 4" fill="none" stroke="#b3bbc4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- step 6 -->
+    <rect x="966" y="45" width="160" height="146" rx="12" fill="#ffffff" stroke="#e3e6e9"/>
+    <circle cx="992" cy="72" r="11" fill="#0e8a5f"/>
+    <text x="992" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">6</text>
+    <text x="982" y="110" font-size="14.5" font-weight="600" fill="#15181b">Save to vault</text>
+    <text x="982" y="134" font-size="10.5" fill="#5b6470">AES-256-GCM + scrypt</text>
+    <text x="982" y="150" font-size="10.5" fill="#5b6470">saved to History</text>
+  </g>
+</svg>
